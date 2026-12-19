@@ -1,0 +1,451 @@
+{
+ "_note": "Feeds and keywords for the digest. Edit freely; build.py reads this file on every run. A debate feed with \"all\": true skips the social-topic filter.",
+ "ph_feeds": [
+  {
+   "name": "Philstar",
+   "url": "https://www.philstar.com/rss/headlines"
+  },
+  {
+   "name": "Philstar",
+   "url": "https://www.philstar.com/rss/nation"
+  },
+  {
+   "name": "GMA News",
+   "url": "https://data.gmanetwork.com/gno/rss/news/nation/feed.xml"
+  },
+  {
+   "name": "GMA News",
+   "url": "https://data.gmanetwork.com/gno/rss/news/metro/feed.xml"
+  },
+  {
+   "name": "Rappler",
+   "url": "https://www.rappler.com/feed/"
+  },
+  {
+   "name": "Manila Bulletin",
+   "url": "https://mb.com.ph/rss/news"
+  },
+  {
+   "name": "Manila Times",
+   "url": "https://www.manilatimes.net/news/feed/"
+  },
+  {
+   "name": "BusinessWorld",
+   "url": "https://www.bworldonline.com/feed/"
+  }
+ ],
+ "research_feeds": [
+  {
+   "name": "Phys.org",
+   "url": "https://phys.org/rss-feed/science-news/social-sciences/",
+   "kind": "news"
+  },
+  {
+   "name": "ScienceDaily",
+   "url": "https://www.sciencedaily.com/rss/science_society.xml",
+   "kind": "news"
+  },
+  {
+   "name": "ScienceDaily",
+   "url": "https://www.sciencedaily.com/rss/mind_brain/social_psychology.xml",
+   "kind": "news"
+  }
+ ],
+ "debate_feeds": [
+  {
+   "name": "The Conversation",
+   "url": "https://theconversation.com/global/articles.atom"
+  },
+  {
+   "name": "The Conversation",
+   "url": "https://theconversation.com/global/topics/politics-1062/articles.atom"
+  },
+  {
+   "name": "Rappler Voices",
+   "url": "https://www.rappler.com/voices/feed/",
+   "all": true
+  },
+  {
+   "name": "Aeon",
+   "url": "https://aeon.co/feed.rss",
+   "all": true
+  },
+  {
+   "name": "Noema",
+   "url": "https://www.noemamag.com/feed/",
+   "all": true
+  },
+  {
+   "name": "Social Europe",
+   "url": "https://www.socialeurope.eu/feed",
+   "all": true
+  },
+  {
+   "name": "Project Syndicate",
+   "url": "https://www.project-syndicate.org/rss",
+   "all": true
+  }
+ ],
+ "keywords": {
+  "mobility": [
+   "MRT",
+   "LRT",
+   "PNR",
+   "NSCR",
+   "subway",
+   "jeepney",
+   "jeepneys",
+   "PUV",
+   "PUJ",
+   "bus",
+   "buses",
+   "busway",
+   "carousel",
+   "EDSA",
+   "LTFRB",
+   "LTO",
+   "DOTr",
+   "MMDA",
+   "commuter",
+   "commuters",
+   "commute",
+   "railway",
+   "rail",
+   "train",
+   "trains",
+   "transit",
+   "transport",
+   "transportation",
+   "tricycle",
+   "ferry",
+   "ferries",
+   "NAIA",
+   "airport",
+   "airports",
+   "fare",
+   "fares",
+   "motorcycle taxi",
+   "Angkas",
+   "toll",
+   "expressway",
+   "skyway",
+   "bike lane",
+   "bike lanes",
+   "cyclists",
+   "pedestrian",
+   "pedestrians",
+   "e-bike",
+   "e-trike",
+   "number coding",
+   "driver's license",
+   "motorists",
+   "MARINA",
+   "CAAP",
+   "seaport",
+   "port",
+   "heavy traffic",
+   "traffic jam",
+   "traffic enforcer",
+   "traffic advisory",
+   "road closure",
+   "road closures",
+   "roads"
+  ],
+  "weather": [
+   "PAGASA",
+   "typhoon",
+   "tropical depression",
+   "tropical storm",
+   "storm",
+   "low pressure area",
+   "LPA",
+   "rain",
+   "rains",
+   "flood",
+   "floods",
+   "flooding",
+   "amihan",
+   "habagat",
+   "monsoon",
+   "Signal No",
+   "heat index",
+   "weather",
+   "cold front",
+   "shear line",
+   "Phivolcs",
+   "earthquake",
+   "quake",
+   "volcano",
+   "landslide",
+   "NDRRMC",
+   "evacuees"
+  ],
+  "politics": [
+   "Senate",
+   "senator",
+   "senators",
+   "House",
+   "congressman",
+   "lawmaker",
+   "lawmakers",
+   "Congress",
+   "Marcos",
+   "Duterte",
+   "Palace",
+   "Malacañang",
+   "Comelec",
+   "impeachment",
+   "Ombudsman",
+   "DOJ",
+   "Sandiganbayan",
+   "Supreme Court",
+   "budget",
+   "bill",
+   "cabinet",
+   "Speaker",
+   "election",
+   "elections",
+   "party-list",
+   "ICC",
+   "President",
+   "Vice President",
+   "flood control",
+   "corruption",
+   "senate probe",
+   "hearing"
+  ],
+  "local": [
+   "mayor",
+   "mayors",
+   "governor",
+   "vice mayor",
+   "councilor",
+   "city council",
+   "provincial board",
+   "barangay",
+   "LGU",
+   "LGUs",
+   "city hall",
+   "ordinance",
+   "municipal",
+   "police",
+   "PNP",
+   "arrested",
+   "nabbed",
+   "killing",
+   "fire",
+   "BFP",
+   "DSWD",
+   "relief",
+   "evacuation",
+   "residents"
+  ],
+  "social": [
+   "society",
+   "social",
+   "politics",
+   "political",
+   "democracy",
+   "inequality",
+   "poverty",
+   "education",
+   "migration",
+   "migrants",
+   "culture",
+   "cultural",
+   "economy",
+   "economic",
+   "policy",
+   "psychology",
+   "behaviour",
+   "behavior",
+   "gender",
+   "race",
+   "religion",
+   "justice",
+   "misinformation",
+   "voters",
+   "labour",
+   "labor",
+   "workers",
+   "housing",
+   "health policy",
+   "wellbeing",
+   "trust",
+   "polarisation",
+   "polarization"
+  ],
+  "ph_markers": [
+   "Philippines",
+   "Philippine",
+   "PH",
+   "PHL",
+   "Filipino",
+   "Filipinos",
+   "Pinoy",
+   "Metro Manila",
+   "NCR",
+   "Manila",
+   "Quezon City",
+   "Makati",
+   "Pasig",
+   "Taguig",
+   "Parañaque",
+   "Pasay",
+   "Caloocan",
+   "Marikina",
+   "Cebu",
+   "Davao",
+   "Iloilo",
+   "Baguio",
+   "Cagayan de Oro",
+   "Zamboanga",
+   "Bacolod",
+   "Pampanga",
+   "Bulacan",
+   "Cavite",
+   "Laguna",
+   "Rizal",
+   "Batangas",
+   "Tagaytay",
+   "BARMM",
+   "Mindanao",
+   "Visayas",
+   "Luzon",
+   "Palawan",
+   "Bicol",
+   "Leyte",
+   "Samar",
+   "Negros",
+   "Pangasinan",
+   "Ilocos",
+   "Isabela",
+   "DOTr",
+   "LTFRB",
+   "LTO",
+   "MMDA",
+   "PAGASA",
+   "Phivolcs",
+   "NAIA",
+   "EDSA",
+   "LRT",
+   "MRT",
+   "PNR",
+   "Comelec",
+   "Malacañang",
+   "Marcos",
+   "Duterte",
+   "Senate",
+   "DPWH",
+   "DSWD",
+   "DILG",
+   "PNP"
+  ],
+  "ai": [
+   "AI",
+   "A.I.",
+   "artificial intelligence",
+   "machine learning",
+   "LLM",
+   "LLMs",
+   "chatbot",
+   "chatbots",
+   "ChatGPT",
+   "OpenAI",
+   "Anthropic",
+   "Claude",
+   "Gemini",
+   "DeepMind",
+   "Copilot",
+   "Llama",
+   "Mistral",
+   "xAI",
+   "Grok",
+   "generative",
+   "GenAI",
+   "neural network",
+   "deepfake",
+   "deepfakes",
+   "agentic",
+   "AI agent",
+   "AI agents",
+   "Nvidia",
+   "GPU",
+   "GPUs"
+  ]
+ },
+ "papers": {
+  "_note": "New papers from these journals via OpenAlex (by ISSN), at most 2 per journal.",
+  "journals": {
+   "Nature Human Behaviour": "2397-3374",
+   "American Political Science Review": "0003-0554",
+   "American Sociological Review": "0003-1224",
+   "American Journal of Sociology": "0002-9602",
+   "Journal of Politics": "0022-3816",
+   "American Economic Review": "0002-8282",
+   "Quarterly Journal of Economics": "0033-5533",
+   "World Development": "0305-750X",
+   "Annual Review of Sociology": "0360-0572",
+   "Social Science & Medicine": "0277-9536",
+   "Urban Studies": "0042-0980",
+   "Transportation Research Part A": "0965-8564",
+   "Journal of Transport Geography": "0966-6923",
+   "Journal of Southeast Asian Studies": "0022-4634",
+   "Philippine Studies": "0031-7837",
+   "Philippine Political Science Journal": "0115-4451"
+  }
+ },
+ "tech_feeds": [
+  {
+   "name": "The Verge",
+   "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+   "kind": "ai"
+  },
+  {
+   "name": "TechCrunch",
+   "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+   "kind": "ai"
+  },
+  {
+   "name": "Wired",
+   "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+   "kind": "ai"
+  },
+  {
+   "name": "MIT Technology Review",
+   "url": "https://www.technologyreview.com/feed/"
+  },
+  {
+   "name": "Ars Technica",
+   "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"
+  },
+  {
+   "name": "The Verge",
+   "url": "https://www.theverge.com/rss/tech/index.xml"
+  },
+  {
+   "name": "Rest of World",
+   "url": "https://restofworld.org/feed/latest"
+  },
+  {
+   "name": "Rappler",
+   "url": "https://www.rappler.com/technology/feed/",
+   "kind": "ph"
+  },
+  {
+   "name": "GMA News",
+   "url": "https://data.gmanetwork.com/gno/rss/scitech/feed.xml",
+   "kind": "ph"
+  },
+  {
+   "name": "Philstar",
+   "url": "https://www.philstar.com/rss/business/technology",
+   "kind": "ph"
+  }
+ ],
+ "weather": {
+  "place": "Metro Manila",
+  "latitude": 14.5995,
+  "longitude": 120.9842
+ }
+}
