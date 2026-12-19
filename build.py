@@ -284,17 +284,16 @@ def ago(d):
     m = int((NOW - d).total_seconds() // 60)
     if m < 60:
         return f"{max(m, 1)} min ago"
-    if m < 60 * 24:
-        return f"{m // 60} h ago"
-    d = d.astimezone(MANILA)
-    return f"{d.day} {d:%b}"
+    loc = d.astimezone(MANILA)
+    if loc.time() == dt.time(0) or m >= 60 * 24:   # a feed that gives only the date has no hour to count from
+        return f"{loc.day} {loc:%b}"
+    return f"{m // 60} h ago"
 
 
 def meta(i):
     also = i.get("also") or []
-    extra = f' <span class="also">+{len(also)} more</span>' if also else ""
-    title = f' title="Also in {html.escape(", ".join(also))}"' if also else ""
-    return f'<p class="meta"{title}><span class="src">{html.escape(i["source"])}</span>{extra} · <time datetime="{i["when"].isoformat()}">{ago(i["when"])}</time></p>'
+    extra = f' <span class="also">also {html.escape(", ".join(also))}</span>' if also else ""
+    return f'<p class="meta"><span class="src">{html.escape(i["source"])}</span>{extra} · <time datetime="{i["when"].isoformat()}">{ago(i["when"])}</time></p>'
 
 
 def story(i, lead=False, summary=True):
@@ -324,7 +323,7 @@ def render(d):
         else '<p class="empty">No transport stories in the last 48 hours.</p>'
 
     n = d["national"]
-    nat_html = "".join(story(i, lead=True) for i in d["national_lead"]) + '<div class="cols three">' + \
+    nat_html = "".join(story(i, lead=True) for i in d["national_lead"]) + '<div class="cols two-cols">' + \
         column("Politics", n["politics"], "Quiet day.") + column("Local", n["local"], "Quiet day.") + "</div>"
 
     f = d["forecast"]
@@ -365,19 +364,18 @@ def render(d):
 </head>
 <body>
 <a class="skip" href="#mobility">Skip to the news</a>
-<header class="mast">
-  <p class="mast-meta"><span>{html.escape(date)}</span><span>Updated {time} PHT</span></p>
+<header class="mast" id="top">
   <h1>News Provider</h1>
-  <div class="bar">
-  <nav aria-label="Sections"><a href="#mobility"><i class="dot m"></i>Mobility &amp; transit</a><a href="#national"><i class="dot n"></i>National</a><a href="#weather"><i class="dot w"></i>Weather</a><a href="#tech"><i class="dot t"></i>AI &amp; tech</a><a href="#social"><i class="dot s"></i>Social science</a></nav>
+  <p class="mast-meta"><span>{html.escape(date)}</span><span>Updated {time} PHT</span></p>
   <form class="find" action="/search" role="search">
-    <input type="search" name="q" placeholder="Search past news" aria-label="Search past news">
-    <input type="date" name="d" max="{local_now:%Y-%m-%d}" aria-label="Date (leave the search empty to open that day's edition)" title="Pick a date: with no search words, opens that day's edition">
+    <label class="find-l" for="find-q">Search past news</label>
+    <input type="search" id="find-q" name="q" placeholder="Flood, MRT, budget…">
+    <input type="date" name="d" max="{local_now:%Y-%m-%d}" aria-label="Day (with no search words, opens that day's edition)">
     <button>Go</button>
   </form>
-  </div>
-  <!--day-nav-->
 </header>
+<nav class="secnav" aria-label="Sections"><div class="secnav-in"><a href="#mobility"><i class="dot m"></i>Mobility &amp; transit</a><a href="#national"><i class="dot n"></i>National</a><a href="#weather"><i class="dot w"></i>Weather</a><a href="#tech"><i class="dot t"></i>AI &amp; tech</a><a href="#social"><i class="dot s"></i>Social science</a><a class="totop" href="#top">Top <span aria-hidden="true">↑</span></a></div></nav>
+<!--day-nav-->
 <main>
 {section("mobility", "01", "Mobility &amp; transit", "Rail, roads, buses, jeepneys, ports and airports in the Philippines", mob_html)}
 {section("national", "02", "National", "Politics and local government", nat_html)}

@@ -111,12 +111,18 @@ def search_page(q, start, end, section):
         body.append(f'<article class="hit t-{TAGS.get(st["section"], "social")}"><span class="tag">{html.escape(st["section"])}</span>'
                     f'<div><h4><a href="{html.escape(st["link"])}">{mark(st["title"])}</a></h4>{dek}'
                     f'<p class="meta"><span class="src">{html.escape(st["source"])}</span> · {st["when"][11:16]}</p></div></article>')
+    blank = not (words or start or end or section)                          # "Go" with nothing filled in
+    if blank:
+        body = []
     what = f"“{html.escape(q)}”" if q else "Everything"
     span = (f" from {nice(start)}" if start else "") + (f" to {nice(end)}" if end else "")
     if start and start == end:
         span = f" on {nice(start)}"
     count = f"{len(hits)} {'story' if len(hits) == 1 else 'stories'}" + (" (showing the latest 300)" if len(hits) > 300 else "")
-    if not hits:
+    if blank:
+        body.append('<p class="empty">Type a word or two, or pick a day, then press Search. Words match the start of words in '
+                    'headlines, summaries and outlet names.</p>')
+    elif not hits:
         first = min((st["date"] for st in stories()), default=None)
         body.append(f'<p class="empty">Nothing found. ' + (f"The archive starts on {nice(first)}." if first else "The archive fills up as the digest builds.") + "</p>")
     opts = "".join(f'<option{" selected" if section == n else ""}>{html.escape(n)}</option>' for n in TAGS)
@@ -132,13 +138,14 @@ def search_page(q, start, end, section):
 <header class="mast"><p class="mast-meta"><a href="/">← Today's edition</a><span>Search the archive</span></p></header>
 <main class="results">
 <form class="find" action="/search" role="search">
-  <input type="search" name="q" value="{html.escape(q)}" placeholder="Words to find (optional)" aria-label="Words to find">
+  <label class="find-l" for="find-q">Words to find</label>
+  <input type="search" id="find-q" name="q" value="{html.escape(q)}" placeholder="Flood, MRT, budget…"{" autofocus" if blank else ""}>
   <label for="from">From</label><input type="date" id="from" name="from" value="{start}" max="{today}">
   <label for="to">to</label><input type="date" id="to" name="to" value="{end}" max="{today}">
   <select name="section" aria-label="Section"><option value="">All sections</option>{opts}</select>
   <button>Search</button>
 </form>
-<p class="count">{what}{span}: {count}</p>
+{"" if blank else f'<p class="count">{what}{span}: {count}</p>'}
 {"".join(body)}
 </main></body></html>"""
 

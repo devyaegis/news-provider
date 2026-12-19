@@ -47,6 +47,19 @@ python serve.py --port 9000
 While it runs, it rebuilds at 6 AM and 6 PM Manila time, and at start if the page is out of date. Open
 `http://localhost:8790/?refresh` to rebuild right away.
 
+**Run as an app** (its own window, icon and taskbar button, no browser tab):
+
+```sh
+bash install-app.sh         # Linux (KDE, GNOME): app menu entry + `news-provider` command; installs PySide6 and Qt WebEngine with pacman if missing
+./news.sh                   # or start it directly
+```
+
+The window uses the digest server if one is already running (for example the service below) and leaves it
+running; otherwise it starts one and stops it when you close the window. Stories open in your normal browser.
+F5 reloads, Ctrl+Shift+R rebuilds the edition now, Ctrl+= / Ctrl+- / Ctrl+0 zoom. On Windows:
+`powershell -ExecutionPolicy Bypass -File install-app.ps1` adds it to the Start menu (with a private `.venv`
+for PySide6), or double-click `news.bat`.
+
 **Keep it running on Linux** (starts at login, as a systemd user service):
 
 ```sh

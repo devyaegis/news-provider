@@ -1,3 +1,6 @@
 site/
 __pycache__/
 archive/
+
+# Python environment made by install-app.ps1
+.venv/
