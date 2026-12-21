@@ -60,6 +60,13 @@ F5 reloads, Ctrl+Shift+R rebuilds the edition now, Ctrl+= / Ctrl+- / Ctrl+0 zoom
 `powershell -ExecutionPolicy Bypass -File install-app.ps1` adds it to the Start menu (with a private `.venv`
 for PySide6), or double-click `news.bat`.
 
+**Widget (KDE Plasma 6):** `install-app.sh` also installs a News Provider widget. Right-click the desktop or a
+panel, choose *Add Widgets…*, and drag in **News Provider**. On the desktop it shows today's headlines with
+section tabs (Top, Mobility, National, AI & tech, Social science) and the weather. Shrink it to show just the
+lead story. In a panel it's an icon that opens the same view. Click a headline to read it in your browser.
+The widget reads the running digest server, or the last edition on disk, and checks again every 15 minutes.
+Its settings set the starting section, the background (Plasma, paper card or transparent) and the weather line.
+
 **Keep it running on Linux** (starts at login, as a systemd user service):
 
 ```sh

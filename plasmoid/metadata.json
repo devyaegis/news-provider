@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Id": "dev.newsprovider.widget",
+        "Name": "News Provider",
+        "Authors": [
+            {
+                "Name": "Gabriel Cascolan"
+            }
+        ],
+        "Description": "Today's Philippine headlines and weather from your News Provider digest",
+        "Icon": "news-provider",
+        "Category": "Online Services",
+        "License": "MIT",
+        "Version": "1.0",
+        "Website": "https://github.com/devyaegis/news-provider"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
